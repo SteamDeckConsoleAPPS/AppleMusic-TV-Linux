@@ -36,7 +36,17 @@ The host denied network requests and private application data. It intentionally 
 
 The separate offline bootstrap probe loaded five original files. Owned retained drawing, real Unicode script classification, color, input identifiers, text configuration and restricted XML parsing advanced initialization beyond the former `Gfx.DrawingContext` boundary. The original launcher produced its own drawing root (`rootSet=1`) and one box plus one image command. This is a retained graphics graph, not a second visual capture or a demonstrated welcome screen.
 
-Normal startup then reaches secure-storage writes/clears and `FairPlay.Authentication.getGUID()` from the device/account initialization path. No authentication value is fabricated. The probe's storage existence check truthfully reports a new, empty research store; persistence and secure credentials are not implemented. Unknown storage operations and native authentication still fail explicitly. Font metrics/shaping, image loading/rasterization, network and account completion remain unimplemented. Internal semantic enum tokens are not claimed to be recovered ARM ABI values. The probe is instrumentation, not a security sandbox for arbitrary hostile modules.
+App-owned string preferences now implement real set/get/exist/remove/clear semantics. Optional persistence is atomic in an owner-private directory, and failure leaves prior state intact. The probe uses fresh volatile state. This is not a secure credential vault: credential, provisioning and device-identity writes remain explicitly unsupported.
+
+Normal startup now reaches only `FairPlay.Authentication.getGUID()` as its next native boundary. Targeted static analysis followed the JavaScript wrapper through the FairPlay platform abstraction into an actual `libCoreADI.so` export. The native function waits for FairPlay libraries and returns a status plus a hexadecimal representation of provider bytes; the provider implementation is obfuscated. This does not establish that a random UUID is equivalent to an Apple-authorized identity. No GUID, successful provisioning result, QR response or authentication token is fabricated.
+
+The original AMSKit initialization consumes this GUID together with Anisette OTP and Mescal signing providers. Those are real account-service dependencies before the normal application startup completes. The exact selected functions and coverage limits are retained in [the sanitized follow-up manifest](../research/auth-storage-checkpoint.json). Full native output remains private. No ARM code was executed.
+
+Font metrics/shaping, image loading/rasterization, network and account completion remain unimplemented. Internal semantic enum tokens are not claimed to be recovered ARM ABI values. The probe is instrumentation, not a security sandbox for arbitrary hostile modules.
+
+## Supported account integration to investigate
+
+Apple documents MusicKit on the Web as a supported authorization and playback path. It requires the application's own developer token and user authorization; the `authorize()` flow obtains access for the subscriber. This is a separate integration from the native television framework and has not been wired to this TV frontend. See [Apple MusicKit](https://developer.apple.com/musickit/), [MusicKit user authorization](https://js-cdn.music.apple.com/musickit/v3/docs/iframe.html?id=user-authorization--page) and [developer-token generation](https://developer.apple.com/documentation/applemusicapi/generating-developer-tokens). It would require legitimate application credentials, not extraction of a television's keys or credentials.
 
 ## Next implementation step
 

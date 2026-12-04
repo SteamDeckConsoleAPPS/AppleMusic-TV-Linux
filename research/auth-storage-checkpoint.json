@@ -1,0 +1,75 @@
+{
+  "format": "apple-music-auth-storage-checkpoint-v1",
+  "native_code_executed": false,
+  "original_modules_loaded": 5,
+  "root_set": 1,
+  "graphics_operations": {
+    "box": 1,
+    "image": 1
+  },
+  "missing_native_apis": [
+    "FairPlay.Authentication"
+  ],
+  "account_data_used": false,
+  "network_allowed": false,
+  "preferences": "owned volatile store in probe; optional atomic owner-private persistence tested separately",
+  "credential_storage": "explicitly unsupported",
+  "additional_native_functions": [
+    {
+      "program_sha256": "10f65e4fc81aa0051f49a578b248390d1cf680672de6655f2ef182f3c47d559b",
+      "symbol": "_ZN31FairPlay_Authentication_Wrapper7getGUIDERKN2v820FunctionCallbackInfoINS0_5ValueEEE",
+      "address": "00c19a50",
+      "decompile_completed": true,
+      "pseudocode_sha256": "8507d81fc6d3d46317420214cb34897cc97675dbbcafa6f4cf704e4752963c31",
+      "coverage": "symbol-sized static analysis; indirect/callee recovery partial"
+    },
+    {
+      "program_sha256": "10f65e4fc81aa0051f49a578b248390d1cf680672de6655f2ef182f3c47d559b",
+      "symbol": "_ZN8FairPlay14Authentication7getGUIDEv",
+      "address": "002e0c40",
+      "decompile_completed": true,
+      "pseudocode_sha256": "e69fe827bee549754fd1f9fb16a61fd6451cd476ddd69f93c6c3b46294a8b505",
+      "coverage": "symbol-sized static analysis; indirect/callee recovery partial"
+    },
+    {
+      "program_sha256": "10f65e4fc81aa0051f49a578b248390d1cf680672de6655f2ef182f3c47d559b",
+      "symbol": "_ZN8FairPlay3PAL18AuthenticationImpl7getGUIDERSt6vectorIhSaIhEE",
+      "address": "000d806c",
+      "decompile_completed": true,
+      "pseudocode_sha256": "a648ea1f515296817e7f3ff1d66c646f52827c65022b561a14e4a2c1214ddf1c",
+      "coverage": "symbol-sized static analysis; indirect/callee recovery partial"
+    },
+    {
+      "program_sha256": "10f65e4fc81aa0051f49a578b248390d1cf680672de6655f2ef182f3c47d559b",
+      "symbol": "_ZN24FairPlayImplementationLg7getGUIDB5cxx11Ev",
+      "address": "000d7d00",
+      "decompile_completed": true,
+      "pseudocode_sha256": "c044c31a222c13d0d1c5112842bca9dde9b250426df22f00e6667899e6c08212",
+      "coverage": "symbol-sized static analysis; indirect/callee recovery partial"
+    },
+    {
+      "program_sha256": "10f65e4fc81aa0051f49a578b248390d1cf680672de6655f2ef182f3c47d559b",
+      "symbol": "_ZN31SecureStorage_Interface_Wrapper3setERKN2v820FunctionCallbackInfoINS0_5ValueEEE",
+      "address": "00c1f50c",
+      "decompile_completed": true,
+      "pseudocode_sha256": "f65bdba24da7702de1376f93343366319d66bef7f83b72b942b8e111ede5bf85",
+      "coverage": "symbol-sized static analysis; indirect/callee recovery partial"
+    },
+    {
+      "program_sha256": "10f65e4fc81aa0051f49a578b248390d1cf680672de6655f2ef182f3c47d559b",
+      "symbol": "_ZN31SecureStorage_Interface_Wrapper5clearERKN2v820FunctionCallbackInfoINS0_5ValueEEE",
+      "address": "00c1f110",
+      "decompile_completed": true,
+      "pseudocode_sha256": "b4dbfe2364a0ce7c0d374aa8551138426b0fc163cc90f126c5b4e091116a5fa7",
+      "coverage": "symbol-sized static analysis; indirect/callee recovery partial"
+    },
+    {
+      "program_sha256": "4a8855e69fda492374860e1ef821362bcd48666c2f0bed726bf53771bc451629",
+      "symbol": "dAkUD4yhEl",
+      "address": "00257cfc",
+      "decompile_completed": true,
+      "pseudocode_sha256": "2c7327299cb2cb045ae7aef239f3f229d9068e6dbd3893d4253585bf79de7194",
+      "coverage": "symbol-sized static analysis; indirect/callee recovery partial"
+    }
+  ]
+}

@@ -7,6 +7,7 @@ const vm = require('node:vm');
 const crypto = require('node:crypto');
 const { pathToFileURL } = require('node:url');
 const { createDrawingContext } = require('../src/drawing-context.cjs');
+const { createLocalStore } = require('../src/local-storage.cjs');
 const directory = process.argv[2];
 if (!directory || !path.isAbsolute(directory)) throw Error('ABSOLUTE_RESOURCE_DIRECTORY_REQUIRED');
 const root = fs.realpathSync(directory);
@@ -57,9 +58,8 @@ const luna = nativeNamespace('luna', {
   Unicode: nativeNamespace('Unicode', require('../src/unicode.cjs')),
   Math: nativeNamespace('Math'), Gfx: nativeNamespace('Gfx', { DrawingContext, ...require('../src/color.cjs'), ...require('../src/text-format.cjs'), ...require('../src/style.cjs'), ...require('../src/image.cjs') }), Media: nativeNamespace('Media'),
   FairPlay: nativeNamespace('FairPlay'),
-  // This fresh, read-only research environment has no persisted values. This
-  // does not claim an implemented secure key store or successful authorization.
-  SecureStorage: nativeNamespace('SecureStorage', { exist() { report.emptyStorageChecks = (report.emptyStorageChecks || 0) + 1; return false; } }),
+  // Fresh app-owned volatile preferences. No webOS state or credentials.
+  SecureStorage: nativeNamespace('SecureStorage', createLocalStore()),
 });
 const blockedNetwork = new Proxy({}, { get: (_value, name) => () => { throw Error('PROBE_NETWORK_BLOCKED:' + String(name)); } });
 const readonlyFs = {

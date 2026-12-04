@@ -20,7 +20,7 @@ The LG catalog calls the download 3.6.0, while the actual package and app metada
 
 This repository contains the owned Linux host, tests, research helpers, metadata and a screenshot. It does not contain Apple's original package, executable, libraries, JavaScript frontend, fonts, DRM material, account data or signed-in profiles. Original resources are supplied locally for research.
 
-The splash host blocks network access and private application data. It deliberately stops before the complete native bootstrap. A separate bounded bootstrap probe now initializes the original launcher far enough to create its own drawing root, then encounters native secure-storage and FairPlay authentication boundaries. It does not attempt account authorization or invent a QR code.
+The splash host blocks network access and private application data. It deliberately stops before the complete native bootstrap. A separate bounded bootstrap probe now initializes the original launcher far enough to create its own drawing root. App-owned preferences are implemented; the next boundary is native FairPlay authentication. It does not attempt account authorization or invent a QR code.
 
 No AppImage is offered as a working music player at this checkpoint. There is no physical Steam Deck playback or controller compatibility claim.
 
@@ -50,6 +50,8 @@ node tools/probe_bootstrap.cjs /absolute/path/to/extracted/res
 ## What remains
 
 The full UI requires Luna drawing, composition, typography, focus/input and lifecycle interfaces. Sign-in additionally uses the original account/QR flow and native authentication interfaces. The native registration includes FairPlay authentication, Anisette, Mescal, secure storage, media player and CDM families; exposing their names does not implement or authorize those services on Linux.
+
+The preferences adapter supports real string round trips, remove and clear operations. Optional persistence uses an owner-private directory and atomic writes. It is not a credential vault: authentication/provisioning material and device identity writes are rejected. The offline probe uses only fresh volatile preferences.
 
 The next step is to connect the owned renderer to the original module loader and advance its normal startup sequence. The actual welcome/sign-in route depends on provider configuration; `FirstRunPage` is a GDPR consent page, not a shortcut to a working login. Account completion and playback must be verified separately. No TV provisioning, device credentials or DRM protections will be copied or bypassed.
 
