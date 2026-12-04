@@ -1,0 +1,21 @@
+node_modules/
+build/
+*.ipk
+*.img
+*.so
+*.jetpack
+*.nfz
+*.log
+__pycache__/
+*.proof.json
+*.pem
+*.key
+*.p12
+*.pfx
+*.sqlite*
+*.db
+.env*
+Cookies
+Local State
+chromium/
+resources/

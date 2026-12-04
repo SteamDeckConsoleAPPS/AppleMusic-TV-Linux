@@ -1,0 +1,193 @@
+{
+  "schema_version": 1,
+  "app": "Apple Music TV",
+  "checkpoint": "original-splash-rendered-native-runtime-boundary",
+  "created_at_utc": "2026-12-04T15:59:44.898315+00:00",
+  "package": {
+    "sha256": "e3214a47b02c57f572c7928b26d22f10b7a5e7332276dce1a3eb2ef7b3d2e9b9",
+    "bytes": 22749018,
+    "catalog_version": "3.6.0",
+    "control_version": "16.0.4",
+    "appinfo": {
+      "id": "com.apple.applemusic",
+      "version": "16.0.4",
+      "main": "AppleMusic",
+      "type": "native",
+      "vendor": "Apple Inc.",
+      "resolution": "1920x1080",
+      "fileSystemType": "squashfs"
+    }
+  },
+  "frontend_manifest": {
+    "version": "17.0.0.J35L249",
+    "build": "production",
+    "buildTime": "2026-09-24T21:32:16.855Z",
+    "buildVersion": "J35L249"
+  },
+  "inventory": {
+    "outer_regular_files": 68,
+    "squashfs_regular_files": 491,
+    "javascript_files": 157,
+    "elf_files": 5,
+    "symlinks_extracted": false,
+    "original_assets_distributed": false
+  },
+  "native": {
+    "sha256": "10f65e4fc81aa0051f49a578b248390d1cf680672de6655f2ef182f3c47d559b",
+    "bytes": 27859380,
+    "architecture": "ARM EABI5 ELF32 little-endian",
+    "image_base": "00010000",
+    "needed_libraries": [
+      "liblma.so",
+      "libFPS_adaptor.so",
+      "libCoreADI.so",
+      "libCoreFP.so",
+      "libdl.so.2",
+      "librt.so.1",
+      "libpthread.so.0",
+      "libz.so.1",
+      "libssl.so.1.0.2",
+      "libcrypto.so.1.0.2",
+      "libSDL2-2.0.so.0",
+      "libNDL.so.1",
+      "libNDL_log.so.1",
+      "libGLESv2.so",
+      "libstdc++.so.6",
+      "libm.so.6",
+      "libgcc_s.so.1",
+      "libc.so.6",
+      "ld-linux.so.3"
+    ],
+    "code_executed": false,
+    "ghidra_version": "12.1.4",
+    "auto_analysis": false,
+    "method": "Direct installed Ghidra headless, not REA native provider; current MCP lacked GHIDRA_INSTALL_DIR",
+    "functions": [
+      {
+        "symbol": "main",
+        "address": "000a37d0",
+        "body_bytes": 4084,
+        "completed": true,
+        "pseudocode_sha256": "8c874efa836d6cb0d9f83d8eab58fb68f3128b660e07da60666b47c7483b4966"
+      },
+      {
+        "symbol": "_ZN7LunaSdk4Luna14createInstanceEPKciPS2_S2_",
+        "address": "004a92b0",
+        "body_bytes": 764,
+        "completed": true,
+        "pseudocode_sha256": "91d72263c411ea0c668ae368527c502133d149f2a67198a4fb3d949ff671500b"
+      },
+      {
+        "symbol": "_ZN4Luna9AppEngine12mountJetpackEv",
+        "address": "004ada9c",
+        "body_bytes": 1000,
+        "completed": true,
+        "pseudocode_sha256": "9c4b844b0237d8a00eaecf835d6dc6dfde1de3ec4888ec35be218b6d757d20c6"
+      },
+      {
+        "symbol": "_ZN4Luna9AppEngine3runEv",
+        "address": "004ae238",
+        "body_bytes": 1300,
+        "completed": true,
+        "pseudocode_sha256": "f443bad70094c8f5eea411982b0bf80439033748bb7ebfe16112d20347e70b0b"
+      },
+      {
+        "symbol": "_ZN4Luna11Application5mountERKSt6vectorIhSaIhEERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES5_",
+        "address": "004b10b4",
+        "body_bytes": 172,
+        "completed": true,
+        "pseudocode_sha256": "7859bad341f73ca61b5b6ae2f4f2451a4b70eae0198a41e06ebe0ec0ab895ed8"
+      },
+      {
+        "symbol": "_ZL25registerModulelunaExportsN2v85LocalINS_6ObjectEEENS0_INS_5ValueEEENS0_INS_7ContextEEE",
+        "address": "00c3fa6c",
+        "body_bytes": 2512,
+        "completed": true,
+        "pseudocode_sha256": "a23a6bb268a5239c4f8bb682be21aaf785c2a6a835aa38e263fde0e1c45daeb6"
+      }
+    ]
+  },
+  "rea_javascript": {
+    "parent_evidence_id": "ev_ab7e763220166ee9974b8853896a00e169451dbe755371c2c72fb4fb030915d1",
+    "summary_evidence_id": "ev_87bc281191b0686be03e92da26f13ee5d20174d5f5eb288df69a867bce7820f2",
+    "sources": [
+      "main.js",
+      "bootstrap.js",
+      "Application.js",
+      "MediaPlayer.js",
+      "SignInFlowLegacy.js",
+      "SignInPasswordPage.js",
+      "manifest.json",
+      "Luna.json"
+    ],
+    "coverage": "Six selected JavaScript files plus two metadata files; application and semantic graphs partial; per-file retention ceiling reached; 151 JS files unexamined by this call. No execution by static analyzer."
+  },
+  "runtime": {
+    "evidence_id": "ev_9512d2bc7bddc6f7fcddb93bda16d2226e9e8f0ff23df5a85f80fafabfbf21ee",
+    "result": "original-unmodified-main-js-splash-rendered",
+    "main_sha256": "e79364cf766d0412db03f5f89ed337ca4aaecc9b72a6cbae166062caf4e7ab9a",
+    "electron": {
+      "electron": "44.8.0",
+      "chrome": "152.0.7977.167",
+      "platform": "linux",
+      "arch": "x64"
+    },
+    "root_set": 1,
+    "network_allowed": false,
+    "account_data_used": false,
+    "sign_in_verified": false,
+    "playback_verified": false,
+    "exit_code": 0,
+    "owned_process_group_cleanup": "verified",
+    "cleanup_limit": "One sandbox-process identity could not be checked because /proc/environ was permission-denied; do not infer exhaustive process visibility.",
+    "capture": {
+      "path": "docs/screenshots/apple-music-original-splash.png",
+      "sha256": "308ba97e76a2869d6e3b8916d4cb0ed86a1215d85fbe495428b32ba9487a76ec",
+      "dimensions": {
+        "width": 1280,
+        "height": 720
+      }
+    },
+    "scope": "Startup graphics only. The visual host deliberately stops before the unsupported complete native bootstrap."
+  },
+  "bounded_bootstrap_probe": {
+    "original_files_loaded": [
+      "bootstrap.js",
+      "9279.js",
+      "2854.js",
+      "4391.js",
+      "launcher.js"
+    ],
+    "stage": "native-api-boundary",
+    "first_missing_api_in_this_probe": [
+      "SecureStorage.set",
+      "SecureStorage.clear",
+      "FairPlay.Authentication"
+    ],
+    "native_code_executed": false,
+    "network_allowed": false,
+    "account_data_used": false,
+    "scope": "Offline original launcher initialization. Owned retained drawing/SVG/Unicode/color/input/text configuration produced the original composition root. Fresh empty storage existence checks only; secure writes/clears and FairPlay.Authentication.getGUID remain unavailable. No account request, playback, native ARM execution or further rendered UI.",
+    "root_set": 1,
+    "graphics_operations": {
+      "box": 1,
+      "image": 1
+    }
+  },
+  "status": {
+    "login_ui": "not-rendered",
+    "real_qr": "not-created",
+    "catalog": "not-demonstrated",
+    "music_playback": "not-demonstrated",
+    "linux_appimage": "not-offered-as-working-player",
+    "steam_deck": "not-tested"
+  },
+  "next_action": "Implement actual font/text rendering and integrate the original module loader with the visual host. Resolve legitimate native storage/account interfaces before making a sign-in claim; do not fabricate device authorization.",
+  "validation": {
+    "syntax_check": "passed",
+    "tests": 9,
+    "passed": 9,
+    "failed": 0,
+    "physical_steam_deck_tested": false
+  }
+}

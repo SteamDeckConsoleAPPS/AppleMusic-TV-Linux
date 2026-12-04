@@ -1,0 +1,18 @@
+{
+  "name": "apple-music-tv-linux-research",
+  "version": "0.0.1",
+  "description": "Original Apple Music TV frontend research and bounded Linux graphics adapter",
+  "private": true,
+  "license": "MIT",
+  "main": "src/main.cjs",
+  "scripts": {
+    "check": "node tools/check.cjs",
+    "test": "node --test test/*.test.cjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@xmldom/xmldom": "0.9.12"
+  }
+}
