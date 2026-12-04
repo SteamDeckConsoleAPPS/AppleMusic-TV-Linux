@@ -11,7 +11,8 @@ const {installOriginalSplash}=require('./renderer.cjs');
 const args=process.argv.slice(2);
 const resourceArgument=args.find(x=>x.startsWith('--resources='));
 const captureArgument=args.find(x=>x.startsWith('--capture='));
-if(!resourceArgument){console.error('Supply --resources=/absolute/path/to/your/extracted/res');app.exit(2);}
+if(args.includes('--official-web')){require('./official-web.cjs').runOfficialWebProof();}
+else if(!resourceArgument){console.error('Supply --resources=/absolute/path/to/your/extracted/res');app.exit(2);}
 else{
  const resourcesPath=resourceArgument.slice('--resources='.length);
  const capturePath=captureArgument?.slice('--capture='.length);

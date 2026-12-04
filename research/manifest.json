@@ -183,11 +183,22 @@
   "next_action": "Implement actual font/text rendering and integrate the original module loader with the visual host. Resolve legitimate native storage/account interfaces before making a sign-in claim; do not fabricate device authorization.",
   "validation": {
     "syntax_check": "passed",
-    "tests": 14,
-    "passed": 14,
+    "tests": 16,
+    "passed": 16,
     "failed": 0,
     "physical_steam_deck_tested": false,
     "font_integration_checks": 8,
     "font_integration_passed": 8
-  }
+  },
+  "official_web_baseline": {
+    "scope": "separate official desktop web application, not Luna TV frontend",
+    "official_catalog_rendered": true,
+    "apple_signin_form_rendered": true,
+    "authorization_completed": true,
+    "evidence_manifest": "research/official-web-proof.json",
+    "library_access_user_confirmed": true,
+    "music_playback_with_audio_user_confirmed": true,
+    "verification_method": "User-confirmed normal account sign-in, library and music playback with audio; not bitrate, lossless, physical Steam Deck or original TV runtime verification."
+  },
+  "status_scope": "The status object describes the native Luna television frontend only; see official_web_baseline for the separately verified functional web mode."
 }

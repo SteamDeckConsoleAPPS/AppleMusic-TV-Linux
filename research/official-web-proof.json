@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "checked_at_utc": "2026-12-04T16:55:49.725533+00:00",
+  "source_revisions": {
+    "sidra": "45029b2bfa2981525e82187622ce042067edaec7",
+    "cider_v1": "953bb5a9e26080bba2bb20438f0ddf38b0a8b260",
+    "cider_current_public_tracker": "0792fad223b157f71d0da7232acb1fa38731ded4"
+  },
+  "mode": "official desktop web baseline, separate from native TV frontend",
+  "official_catalog_rendered": true,
+  "official_apple_account_form_rendered": true,
+  "authentication_origin": "https://idmsa.apple.com",
+  "observed_additional_auth_origin": "https://activate.apple.com",
+  "runtime": {
+    "platform": "linux",
+    "arch": "x64",
+    "chrome": "152.0.7977.169",
+    "electron": "44.10.1",
+    "cdmReady": true,
+    "cdmComponents": [
+      {
+        "title": "Widevine Content Decryption Module",
+        "version": "4.10.3112.0",
+        "status": "new"
+      }
+    ]
+  },
+  "existing_browser_profile_copied": false,
+  "developer_token_borrowed": false,
+  "authorization_completed": true,
+  "account_state": "User confirmed normal Apple Account sign-in, library access and music playback with audio in the separate official-web baseline.",
+  "tv_ui_connected_to_web_provider": false,
+  "credentials_extracted_to_diagnostics": false,
+  "captures": [
+    {
+      "path": "docs/screenshots/apple-music-official-web-signin.png",
+      "scope": "Original official Apple Account form before user sign-in; no personal values."
+    },
+    {
+      "path": "docs/screenshots/apple-music-official-web-catalog.png",
+      "scope": "Public Apple Music catalog before user sign-in."
+    }
+  ],
+  "library_access_user_confirmed": true,
+  "music_playback_with_audio_user_confirmed": true,
+  "verification_method": "Normal account entry and library access confirmed by the user, followed by user-confirmed music playback with audio.",
+  "playback_duration_instrumentally_measured": false,
+  "bitrate_measured": false,
+  "lossless_audio_verified": false,
+  "user_confirmation_recorded_at_utc": "2026-12-04T16:59:42.585681+00:00"
+}
