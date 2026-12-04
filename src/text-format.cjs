@@ -46,4 +46,18 @@ class TextFormat {
   getAscent() { throw Error('TEXT_FONT_METRICS_NOT_IMPLEMENTED'); }
   measure() { throw Error('TEXT_SHAPING_NOT_IMPLEMENTED'); }
 }
-module.exports = { Font, FontList, TextFormat };
+function createTextBindings({measure}) {
+  if (typeof measure !== 'function') throw Error('TEXT_METRIC_PROVIDER_REQUIRED');
+  class MeasuredTextFormat extends TextFormat {
+    getHeight(lines = 1) {
+      if (!Number.isInteger(lines) || lines < 0 || lines > 4096) throw Error('TEXT_LINE_COUNT_INVALID');
+      const metric = measure('Mg',this);
+      return lines * (metric.ascent + metric.descent) + Math.max(0,lines - 1) * this.lineSpacing;
+    }
+    getAscent() { return measure('Mg',this).ascent; }
+    getDescent() { return measure('Mg',this).descent; }
+    measure(text) { const metric = measure(text,this); return {...metric,height:metric.ascent + metric.descent}; }
+  }
+  return {Font,FontList,TextFormat:MeasuredTextFormat};
+}
+module.exports = { Font, FontList, TextFormat, createTextBindings };

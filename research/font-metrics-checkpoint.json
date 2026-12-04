@@ -1,0 +1,30 @@
+{
+  "format": "apple-music-real-font-metrics-v1",
+  "checked_at_utc": "2026-12-04T16:42:17.440171+00:00",
+  "result": {
+    "checks": 8,
+    "result": "passed",
+    "engine": "FreeType/RAQM",
+    "englishWidth": 159.40625,
+    "greekWidth": 119.875,
+    "fontSize": 29
+  },
+  "native_arm_code_executed": false,
+  "original_fonts_distributed": false,
+  "account_data_used": false,
+  "network_allowed": false,
+  "scope": "Actual local font shaping/measurement only; no text-layout renderer, login or music playback claim.",
+  "provider": "Python Pillow, FreeType, RAQM; bounded subprocess; exact SHA256/path checks; glyph coverage validated before shaping",
+  "source_files": [
+    "src/font-metrics.cjs",
+    "src/text-format.cjs",
+    "tools/measure-text.py",
+    "tools/test-font-metrics.cjs"
+  ],
+  "unsupported": [
+    "font fallback to unimplemented fonts",
+    "multiline shaping in the measurement helper",
+    "complete native TextLayout",
+    "on-screen text drawing"
+  ]
+}

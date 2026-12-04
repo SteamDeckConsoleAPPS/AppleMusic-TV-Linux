@@ -1,0 +1,21 @@
+'use strict';
+// Optional integration check against locally supplied exact-version fonts.
+const assert = require('node:assert/strict');
+const {createFontMetrics} = require('../src/font-metrics.cjs');
+const {createTextBindings} = require('../src/text-format.cjs');
+const resourceRoot = process.argv[2];
+if (!resourceRoot) throw Error('SUPPLY_ABSOLUTE_RESOURCE_DIRECTORY');
+const {FontList,TextFormat} = createTextBindings({measure:createFontMetrics({resourceRoot})});
+const fonts = new FontList(); fonts.add('Assets/atve-kit/Fonts/SFHello-Regular.woff2');
+const format = new TextFormat(fonts,29);
+const small = format.measure('Apple Music');
+assert.equal(small.engine,'FreeType/RAQM'); assert(small.width > 0);
+assert(format.getAscent() > 0); assert(format.getDescent() >= 0);
+assert.equal(format.getHeight(),small.ascent + small.descent);
+const greek = format.measure('Ελληνικά'); assert(greek.width > 0);
+const large = new TextFormat(format); large.setFontSize(58);
+assert(Math.abs(large.measure('Apple Music').width / small.width - 2) < 0.02);
+format.enableOpenTypeFeature(TextFormat.OpenTypeFeature.TabularFigures);
+assert.equal(format.measure('1111').width,format.measure('8888').width);
+assert.throws(() => format.measure(String.fromCodePoint(0x10ffff)), /FONT_FALLBACK_REQUIRED/);
+console.log(JSON.stringify({checks:8,result:'passed',engine:small.engine,englishWidth:small.width,greekWidth:greek.width,fontSize:29}));

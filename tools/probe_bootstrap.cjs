@@ -8,9 +8,12 @@ const crypto = require('node:crypto');
 const { pathToFileURL } = require('node:url');
 const { createDrawingContext } = require('../src/drawing-context.cjs');
 const { createLocalStore } = require('../src/local-storage.cjs');
+const { createFontMetrics } = require('../src/font-metrics.cjs');
+const { createTextBindings } = require('../src/text-format.cjs');
 const directory = process.argv[2];
 if (!directory || !path.isAbsolute(directory)) throw Error('ABSOLUTE_RESOURCE_DIRECTORY_REQUIRED');
 const root = fs.realpathSync(directory);
+const textBindings = createTextBindings({measure:createFontMetrics({resourceRoot:root})});
 const expectedBootstrap = 'bdfe3b78b24d946ebff50c460ef8b5a3c68a06e61bc29dac2b0736f1a4cfef8a';
 const report = { format: 'apple-music-original-bootstrap-probe-v1', accountDataUsed: false, networkAllowed: false, nativeCodeExecuted: false, loaded: [], missingNativeApis: [], errors: [], stage: 'bootstrap' };
 const scheduled = [];
@@ -56,7 +59,7 @@ const Application = nativeNamespace('Application', {
 const luna = nativeNamespace('luna', {
   Application,
   Unicode: nativeNamespace('Unicode', require('../src/unicode.cjs')),
-  Math: nativeNamespace('Math'), Gfx: nativeNamespace('Gfx', { DrawingContext, ...require('../src/color.cjs'), ...require('../src/text-format.cjs'), ...require('../src/style.cjs'), ...require('../src/image.cjs') }), Media: nativeNamespace('Media'),
+  Math: nativeNamespace('Math'), Gfx: nativeNamespace('Gfx', { DrawingContext, ...require('../src/color.cjs'), ...textBindings, ...require('../src/style.cjs'), ...require('../src/image.cjs') }), Media: nativeNamespace('Media'),
   FairPlay: nativeNamespace('FairPlay'),
   // Fresh app-owned volatile preferences. No webOS state or credentials.
   SecureStorage: nativeNamespace('SecureStorage', createLocalStore()),

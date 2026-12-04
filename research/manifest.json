@@ -165,7 +165,7 @@
     "native_code_executed": false,
     "network_allowed": false,
     "account_data_used": false,
-    "scope": "Offline original launcher initialization with real app-owned volatile preferences. Original composition root created. Next unavailable dependency is FairPlay.Authentication.getGUID backed by native CoreADI. No account request, playback or native ARM execution.",
+    "scope": "Offline original launcher initialization with real app-owned volatile preferences and actual SFHello font metrics available. Original composition root created. Next unavailable dependency is FairPlay.Authentication.getGUID backed by native CoreADI. No account request, playback or native ARM execution.",
     "root_set": 1,
     "graphics_operations": {
       "box": 1,
@@ -183,9 +183,11 @@
   "next_action": "Implement actual font/text rendering and integrate the original module loader with the visual host. Resolve legitimate native storage/account interfaces before making a sign-in claim; do not fabricate device authorization.",
   "validation": {
     "syntax_check": "passed",
-    "tests": 12,
-    "passed": 12,
+    "tests": 14,
+    "passed": 14,
     "failed": 0,
-    "physical_steam_deck_tested": false
+    "physical_steam_deck_tested": false,
+    "font_integration_checks": 8,
+    "font_integration_passed": 8
   }
 }

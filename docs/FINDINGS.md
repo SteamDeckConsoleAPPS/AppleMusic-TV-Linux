@@ -42,7 +42,7 @@ Normal startup now reaches only `FairPlay.Authentication.getGUID()` as its next 
 
 The original AMSKit initialization consumes this GUID together with Anisette OTP and Mescal signing providers. Those are real account-service dependencies before the normal application startup completes. The exact selected functions and coverage limits are retained in [the sanitized follow-up manifest](../research/auth-storage-checkpoint.json). Full native output remains private. No ARM code was executed.
 
-Font metrics/shaping, image loading/rasterization, network and account completion remain unimplemented. Internal semantic enum tokens are not claimed to be recovered ARM ABI values. The probe is instrumentation, not a security sandbox for arbitrary hostile modules.
+Exact-version SFHello font metrics now use real FreeType/RAQM shaping through a bounded helper. Hash/path checks precede loading, missing glyphs request a fallback rather than silently rendering a substitute, and OpenType tabular figures are applied by the shaping engine. English and Greek measurement, two font sizes and equal-width tabular digits were checked with the actual local fonts. This is a metrics adapter; full text layout and visible UI text drawing have not been implemented. General image loading/rasterization, network and account completion remain unimplemented. Internal semantic enum tokens are not claimed to be recovered ARM ABI values. The probe is instrumentation, not a security sandbox for arbitrary hostile modules.
 
 ## Supported account integration to investigate
 

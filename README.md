@@ -47,6 +47,14 @@ npm test
 node tools/probe_bootstrap.cjs /absolute/path/to/extracted/res
 ```
 
+Optional original-font integration check:
+
+```sh
+node tools/test-font-metrics.cjs /absolute/path/to/extracted/res
+```
+
+Font measurement additionally needs Python 3, Pillow with RAQM support and system FreeType. It measures the exact locally supplied SFHello fonts, validates their hashes and refuses missing glyphs instead of silently substituting them. English and Greek metrics and tabular digits have been checked. Full text layout and on-screen text rendering are still separate work.
+
 ## What remains
 
 The full UI requires Luna drawing, composition, typography, focus/input and lifecycle interfaces. Sign-in additionally uses the original account/QR flow and native authentication interfaces. The native registration includes FairPlay authentication, Anisette, Mescal, secure storage, media player and CDM families; exposing their names does not implement or authorize those services on Linux.
